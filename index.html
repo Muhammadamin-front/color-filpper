@@ -1,80 +1,20 @@
 <!DOCTYPE html>
-<html lang="uz">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Random Number Generator</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-gradient-to-br from-purple-500 via-pink-500 to-red-500 min-h-screen flex items-center justify-center p-4">
-  <div class="bg-white rounded-3xl shadow-2xl p-8 w-full max-w-md">
-    <div class="text-center mb-8">
-      <h1 class="text-4xl font-bold text-gray-800 mb-2">🎲 Random Number</h1>
-      <p class="text-gray-600">Min va max qiymatlarni kiriting</p>
-    </div>
-    
-    <div class="space-y-6 mb-8">
-      <div>
-        <label for="min" class="block text-sm font-semibold text-gray-700 mb-2">Minimum qiymat</label>
-        <input 
-          type="number" 
-          id="min" 
-          value="1"
-          class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none transition-colors text-lg"
-          placeholder="Min"
-        >
-      </div>
-      
-      <div>
-        <label for="max" class="block text-sm font-semibold text-gray-700 mb-2">Maximum qiymat</label>
-        <input 
-          type="number" 
-          id="max" 
-          value="10"
-          class="w-full px-4 py-3 border-2 border-gray-300 rounded-xl focus:border-purple-500 focus:outline-none transition-colors text-lg"
-          placeholder="Max"
-        >
-      </div>
-    </div>
-    
-    <div class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-2xl p-8 mb-6 text-center">
-      <p class="text-sm text-gray-600 mb-2">Natija</p>
-      <div id="placeholder" class="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-600">
-        ?
-      </div>
-    </div>
-    
-    <button 
-      id="generate"
-      class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 rounded-xl transition-all transform hover:scale-105 active:scale-95 shadow-lg"
-    >
-      Generate 🎯
-    </button>
-  </div>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+   
+  </head>
+  <body>
+    <div class="box">
 
-  <script>
-    const getRandomNumber = (min, max) => {
-      return Math.floor(Math.random() * (max - min + 1)) + min;
-    };
+      <h1 id="myH1">Welcome</h1>
+      <input id="myText"  placeholder="Your name"/> <br /><br />
+      <button id="mySubmit">Submit</button>
+    </div>
 
-    const generate = () => {
-      const minEl = document.getElementById("min");
-      const maxEl = document.getElementById("max");
-      const placeholderEl = document.querySelector("#placeholder");
-      
-      const min = parseInt(minEl.value) || 1;
-      const max = parseInt(maxEl.value) || 10;
-      
-      if (min > max) {
-        placeholderEl.textContent = "❌";
-        alert("Minimum qiymat maximum qiymatdan katta bo'lmasligi kerak!");
-        return;
-      }
-      
-      placeholderEl.textContent = getRandomNumber(min, max);
-    };
-
-    const btnEl = document.getElementById("generate");
-    btnEl.addEventListener("click", generate);
-  </script>
-</body>
+    <script src="app.js"></script>
+  </body>
+</html>
